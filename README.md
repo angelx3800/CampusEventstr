@@ -11,7 +11,7 @@ Course Project #1 — server-rendered ASP.NET Core MVC application.
 ```cmd
 dotnet build
 dotnet test
-dotnet run --project src/CampusEvents
+dotnet run --project ./CampusEvents
 ```
 
 If you want to use HTTPS run:
@@ -23,13 +23,13 @@ dotnet dev-certs https --trust
 once, from then on only this:
 
 ```cmd
-dotnet run --project src/CampusEvents --launch-profile https
+dotnet run --project ./CampusEvents --launch-profile https
 ```
 
 If dependency restore reports a vulnerability, inspect the package advisory. Update the affected direct dependency to a compatible patched version, then rebuild and retest.
 
 ```cmd
-dotnet package update --vulnerable --project src/CampusEvents
+dotnet package update --vulnerable --project ./CampusEvents
 ```
 
 Open the URL printed by the application and select Events.
