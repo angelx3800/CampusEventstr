@@ -45,3 +45,25 @@
 **Pruebas automatizadas:** `dotnet test .\CampusEvents.slnx` completó las 17 pruebas con 0 fallidas.
 
 **Limpieza:** Se retiró el código temporal de `Program.cs` y SSMS confirmó que se borraron los 52 talleres de `CampusEventsPaginationPractice`.
+
+## Lesson 04 — Identity, Authentication, Roles, and Protected Access
+
+**Fecha:** 2026-12-03
+
+**Entorno:** Windows, .NET 10, Chrome y SQL Server Express LocalDB.
+
+| Requisito | Implementación | Evidencia observada |
+| --- | --- | --- |
+| UC-002, FR-ACC-001–002 | Registro con ASP.NET Core Identity | Se creó una cuenta de prueba. El formulario rechazó un correo duplicado y contraseñas que no coincidían. |
+| FR-ACC-003–004 | Inicio de sesión | Las credenciales válidas permitieron entrar. Un correo desconocido y una contraseña incorrecta mostraron `Invalid login attempt.` |
+| FR-ACC-005, NFR-SEC-003 | Logout por POST con token antifalsificación | Después de cerrar sesión, `/Participant` redirigió a Login. La suite HTTP cubrió el rechazo del POST sin token. |
+| FR-ACC-006–007, BR-AUT-001, BR-AUT-004 | Área de participantes y regreso tras Login | El acceso anónimo a `/Participant` redirigió a Login. Después de iniciar sesión, la cuenta normal volvió a Participant Area. La página Access denied devolvió HTTP 403. |
+| NFR-SEC-001–002 | Migración de Identity y asignación de roles | `AddIdentityAuthentication` quedó aplicada en `CampusEventsDb`. SSMS confirmó que `seed-organizer-001` conservó su ID y recibió el rol Organizer. La cuenta de administración recibió el rol Administrator. |
+| NFR-SEC-004–005 | User Secrets y manejo de errores | Las cuentas de desarrollo se configuraron con User Secrets. Los errores de inicio de sesión mostraron un mensaje genérico. |
+| AC-002, AC-010 | Pruebas de cuentas y regresión del catálogo | Pasaron 25 pruebas. El catálogo y los detalles de eventos publicados abrieron con y sin sesión. |
+
+**Conflicto de correo:** En `CampusEventsIdentityConflictPractice`, la app se detuvo con `Administrator identity conflicts with an existing account.` La consulta en SSMS mostró `Rol = NULL` para `legacy-conflict-test`.
+
+**Pruebas:** `dotnet test .\CampusEvents.slnx` — 25 aprobadas, 0 fallidas.
+
+**Rama:** `lesson-04`. Referencia del commit pendiente.
