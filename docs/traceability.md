@@ -30,3 +30,18 @@
 | NFR-SEC-004–005 / NFR-ACC-002–003 / NFR-COM-002 | User Secrets, página 404 y estilos responsivos | Se abrió un evento con Tab y Enter. En vista móvil, las etiquetas de Details quedaron encima de sus valores. El borrador mostró la página 404 personalizada. | PARTIAL | Evidencia del entorno de desarrollo. |
 | NFR-PER-001–002 | Consulta EF Core del catálogo | El registro mostró `INNER JOIN`, `WHERE` y `ORDER BY`. En el depurador se observaron dos eventos después de `ToListAsync()`. | PARTIAL | La consulta aún no pagina los resultados. |
 | AC-001 / AC-005 / AC-008–011 / AC-013 | Migración, catálogo, pruebas y configuración | Compilación exitosa. xUnit: 2 aprobadas y 0 fallidas. Los dos eventos siguieron apareciendo una sola vez después de reiniciar la app. | PARTIAL | La evidencia cubre el alcance actual de la Lesson 02. |
+
+## Lesson 03 — Search, Filtering, and Pagination
+
+**Fecha:** 2026-12-03
+
+**Entorno:** Windows, .NET 10 y SQL Server Express LocalDB.
+
+| Requisito | Implementación | Evidencia | Estado |
+| --- | --- | --- | --- |
+| FR-SRH-005–007 | Búsqueda por título o lugar y filtro por categoría en `/Events` | En Chrome se verificaron la búsqueda por título y lugar, el filtro por categoría y una combinación sin coincidencias que devolvió HTTP 200. | VERIFIED |
+| FR-SRH-009 | Paginación en SQL Server con tamaños de 10, 25 y 50 | `Last` conservó la búsqueda, la categoría y el tamaño de 25. La última página filtrada mostró `Showing 51–52 of 52 events.` Un tamaño inválido devolvió HTTP 400 con la página de error personalizada. | VERIFIED |
+
+**Pruebas automatizadas:** `dotnet test .\CampusEvents.slnx` completó las 17 pruebas con 0 fallidas.
+
+**Limpieza:** Se retiró el código temporal de `Program.cs` y SSMS confirmó que se borraron los 52 talleres de `CampusEventsPaginationPractice`.
