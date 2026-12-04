@@ -67,3 +67,21 @@
 **Pruebas:** `dotnet test .\CampusEvents.slnx` — 25 aprobadas, 0 fallidas.
 
 **Rama:** `lesson-04`. Referencia del commit pendiente.
+
+## Lesson 05 — Organizer Event Forms, Validation, and Ownership
+
+**Fecha:** 2026-12-04
+
+**Entorno:** Windows, .NET 10 y SQL Server Express LocalDB.
+
+| Requisito | Implementación | Evidencia | Estado |
+| --- | --- | --- | --- |
+| UC-005 / FR-EVT-001–003 | `Create`, `EventInputModel` y `Create.cshtml` | Se guardó un evento como Draft desde el navegador. La prueba HTTP confirmó que el servidor asigna el organizador autenticado y el estado Draft. | PARTIAL |
+| FR-EVT-005 / BR-AUT-002 | `Manage` y `Manage.cshtml` | Las pruebas HTTP confirmaron que el acceso exige el rol Organizer y que la lista muestra solo sus eventos. | VERIFIED |
+| FR-EVT-004 / BR-EVT-001 / BR-EVT-003–004 | Validación de Create y Edit | En el navegador, una hora de fin anterior a la de inicio mostró un error y el borrador conservó las horas guardadas. Las pruebas también cubrieron títulos inválidos, capacidad cero y categoría inexistente. | PARTIAL |
+| FR-EVT-006 / BR-AUT-004 | Edit GET y POST con comprobación de propietario y estado Draft | Se actualizó el título de un borrador propio. Las pruebas confirmaron que se rechaza la edición de borradores ajenos y de eventos publicados o cancelados. | PARTIAL |
+| NFR-SEC-003 / NFR-REL-001–002 | Antiforgery, validación y guardado de Create/Edit | Las pruebas confirmaron que los cambios válidos se guardan y que los rechazados conservan los datos. Queda por confirmar el rechazo de un POST sin token. | IMPLEMENTED—UNVERIFIED |
+| NFR-USA-002 / NFR-ACC-001–003 / NFR-COM-002 | Vistas de Organizer y estilos compartidos | El formulario mostró el error de fechas y conservó los campos. Queda por revisar el foco con teclado y el diseño en pantalla estrecha. | IMPLEMENTED—UNVERIFIED |
+| FR-SRH-009 / FR-ACC-001–007 / AC-010 | Catálogo, Identity y suite completa | La suite completa pasó con 36 pruebas aprobadas, incluidas las del catálogo y la autenticación. | PARTIAL || NFR-USA-002 / NFR-ACC-001–003 / NFR-COM-002 | Vistas de Organizer y estilos compartidos | El formulario conservó los datos al mostrar el error de fechas. En Create Event se verificó el foco visible con Tab y que los campos y botones se acomodan en vista móvil. | PARTIAL |
+
+**Pruebas automatizadas:** `dotnet test .\CampusEvents.slnx` completó 36 pruebas aprobadas y 0 fallidas, incluidas las 11 nuevas de Organizer.
