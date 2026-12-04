@@ -85,3 +85,24 @@
 | FR-SRH-009 / FR-ACC-001–007 / AC-010 | Catálogo, Identity y suite completa | La suite completa pasó con 36 pruebas aprobadas, incluidas las del catálogo y la autenticación. | PARTIAL || NFR-USA-002 / NFR-ACC-001–003 / NFR-COM-002 | Vistas de Organizer y estilos compartidos | El formulario conservó los datos al mostrar el error de fechas. En Create Event se verificó el foco visible con Tab y que los campos y botones se acomodan en vista móvil. | PARTIAL |
 
 **Pruebas automatizadas:** `dotnet test .\CampusEvents.slnx` completó 36 pruebas aprobadas y 0 fallidas, incluidas las 11 nuevas de Organizer.
+
+## Lesson 06 — Event Lifecycle, Business Rules, and Protected Mutations
+
+**Fecha:** 2026-12-04
+
+**Entorno:** Windows, .NET 10 y SQL Server Express LocalDB.
+
+| Requisito | Implementación | Evidencia | Estado |
+| --- | --- | --- | --- |
+| UC-005 / FR-EVT-007 / BR-EVT-002 | `Publish` y formulario de Manage | Un borrador propio con inicio futuro pasó a Published. Las pruebas rechazaron estados inválidos, inicio igual o anterior a la hora actual y eventos ajenos. | VERIFIED FOR LESSON SLICE |
+| FR-EVT-008 / BR-EVT-005 / FR-SRH-001–002 / FR-SRH-009 | Catálogo público con búsqueda, categoría y paginación | La prueba con búsqueda, categoría y tamaño de página 25 mostró el evento después de publicarlo y lo excluyó después de cancelarlo. Pasaron las pruebas de paginación existentes. | VERIFIED FOR LESSON SLICE |
+| FR-EVT-009 / BR-EVT-006 | `Cancel` y formulario de Manage | Un evento publicado con inicio futuro pasó a Cancelled. Los intentos con estado, hora o propietario inválidos conservaron el registro. | VERIFIED FOR LESSON SLICE |
+| FR-EVT-010 / FR-SRH-008 / BR-EVT-007 | Estado Cancelled y vista Details | El enlace directo devolvió HTTP 200 con aviso de cancelación. El evento quedó fuera del catálogo y la prueba de republicación confirmó el rechazo. | VERIFIED FOR LESSON SLICE |
+| FR-EVT-011 / BR-EVT-008 | Confirmación de borrado y `DeleteConfirmed` | Abrir la confirmación conservó el borrador. El POST eliminó el borrador propio y preservó los eventos publicados, cancelados y ajenos. Queda pendiente verificar el conteo de registros activos. | PARTIAL |
+| FR-EVT-004 / FR-EVT-006 / BR-EVT-009–010 | Edit GET y POST para Draft y Published | Una edición válida conservó propietario, estado y fecha de creación. La categoría inválida y la edición de un evento cancelado dejaron los datos intactos. Queda pendiente validar la capacidad frente a las inscripciones activas. | PARTIAL |
+| FR-EVT-005 / FR-ACC-006 / BR-AUT-001–002 / BR-AUT-004 | Manage y acciones protegidas por rol y propietario | Las pruebas HTTP verificaron las restricciones de los endpoints de Organizer. | PARTIAL |
+| NFR-SEC-001 / NFR-SEC-003 | Autenticación, autorización y antiforgery | Las pruebas verificaron la redirección de visitantes anónimos y usuarios sin rol Organizer, el rechazo de solicitudes sin token y la protección de eventos ajenos. | VERIFIED FOR LESSON SLICE |
+| NFR-USA-003–004 / NFR-ACC-001–003 | Confirmación, avisos y controles de Manage y Delete | Se comprobó que Keep Event conserva el borrador. Queda por revisar el foco visible, el orden de navegación por teclado y la vista móvil. | IMPLEMENTED—UNVERIFIED |
+| NFR-REL-001–002 / AC-003 / AC-005 / AC-009–010 | Validación de acciones y pruebas de persistencia | Pasaron las 56 pruebas. Las comprobaciones de base de datos verificaron los cambios autorizados y que los intentos rechazados conservaron los registros. | PARTIAL || NFR-USA-003–004 / NFR-ACC-001–003 | Confirmación, avisos y controles de Manage y Delete | Se verificó el foco visible con Tab y la activación de Delete Draft y Keep Event con Enter. El borrador siguió en la lista. En vista móvil, el aviso y los botones se leyeron completos sin desplazamiento horizontal. | VERIFIED FOR LESSON SLICE |
+
+**Pruebas automatizadas:** `dotnet test .\CampusEvents.slnx` completó 56 pruebas aprobadas y 0 fallidas.
