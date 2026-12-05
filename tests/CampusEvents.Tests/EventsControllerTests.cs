@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Mvc.Routing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Time.Testing;
+using System.Security.Claims;
 using Xunit;
 
 namespace CampusEvents.Tests;
@@ -28,9 +29,16 @@ public class EventsControllerTests
 	{
 		return new Event
 		{
-			Title = title, Description = "CEMS relational regression example",
-			Location = location, StartDateTime = start, EndDateTime = start.AddHours(2), Capacity = 50,
-			Status = status, CreatedAt = start.AddDays(-7), CategoryId = categoryId, OrganizerId = organizerId
+			Title = title,
+			Description = "CEMS relational regression example",
+			Location = location,
+			StartDateTime = start,
+			EndDateTime = start.AddHours(2),
+			Capacity = 50,
+			Status = status,
+			CreatedAt = start.AddDays(-7),
+			CategoryId = categoryId,
+			OrganizerId = organizerId
 		};
 	}
 
@@ -40,7 +48,8 @@ public class EventsControllerTests
 		var httpContext = new DefaultHttpContext();
 		httpContext.Request.QueryString = new QueryString(queryString);
 
-		var controller = new EventsController(NullLogger<EventsController>.Instance, context, clock, null!)		{
+		var controller = new EventsController(NullLogger<EventsController>.Instance, context, clock, null!)
+		{
 			ControllerContext = new ControllerContext
 			{
 				HttpContext = httpContext
@@ -80,7 +89,8 @@ public class EventsControllerTests
 			var category = new Category { Name = "Academic" };
 			var organizer = new ApplicationUser
 			{
-				Id = "catalog-test-organizer", DisplayName = "Campus Events Office"
+				Id = "catalog-test-organizer",
+				DisplayName = "Campus Events Office"
 			};
 			arrange.Categories.Add(category);
 			arrange.Users.Add(organizer);
@@ -122,7 +132,8 @@ public class EventsControllerTests
 			var category = new Category { Name = "Social" };
 			var organizer = new ApplicationUser
 			{
-				Id = "details-test-organizer", DisplayName = "Student Activities"
+				Id = "details-test-organizer",
+				DisplayName = "Student Activities"
 			};
 			arrange.Categories.Add(category);
 			arrange.Users.Add(organizer);
@@ -157,7 +168,8 @@ public class EventsControllerTests
 			var social = new Category { Name = "Social" };
 			var organizer = new ApplicationUser
 			{
-				Id = "filter-test-organizer", DisplayName = "Student Learning Office"
+				Id = "filter-test-organizer",
+				DisplayName = "Student Learning Office"
 			};
 			arrange.Categories.AddRange(academic, social);
 			arrange.Users.Add(organizer);
@@ -205,7 +217,8 @@ public class EventsControllerTests
 			var category = new Category { Name = "Academic" };
 			var organizer = new ApplicationUser
 			{
-				Id = "paging-test-organizer", DisplayName = "Campus Programs"
+				Id = "paging-test-organizer",
+				DisplayName = "Campus Programs"
 			};
 			arrange.Categories.Add(category);
 			arrange.Users.Add(organizer);
@@ -213,7 +226,7 @@ public class EventsControllerTests
 
 			for (var number = 1; number <= 55; number++)
 			{
-				arrange.Events.Add(MakeEvent( $"Campus Workshop {number:00}", EventStatus.Published,
+				arrange.Events.Add(MakeEvent($"Campus Workshop {number:00}", EventStatus.Published,
 					now.AddDays(1 + (number - 1) / 2), category.Id, organizer.Id));
 			}
 			await arrange.SaveChangesAsync();
@@ -314,7 +327,8 @@ public class EventsControllerTests
 			var academic = new Category { Name = "Academic" };
 			var organizer = new ApplicationUser
 			{
-				Id = "zero-results-organizer", DisplayName = "CEMS Test Organizer"
+				Id = "zero-results-organizer",
+				DisplayName = "CEMS Test Organizer"
 			};
 			arrange.Categories.Add(academic);
 			arrange.Users.Add(organizer);
@@ -340,4 +354,59 @@ public class EventsControllerTests
 		Assert.Equal(StatusCodes.Status200OK, controller.Response.StatusCode);
 	}
 
+	[Fact]
+	public async Task Details_PublishedEvent_ProvidesCurrentAvailabilityModel()
+	{
+		var clock = FixedClock();
+		var now = clock.GetLocalNow().DateTime;
+		await using var database = await IsolatedSqlServerDatabase.CreateAsync();
+		int publishedId;
+
+		await using (var arrange = database.CreateContext())
+		{
+			var category = new Category { Name = "Details Capacity" };
+			var organizer = new ApplicationUser
+			{
+				Id = "details-capacity-owner",
+				DisplayName = "Events Team"
+			};
+			var participant = new ApplicationUser
+			{
+				Id = "details-capacity-participant",
+				DisplayName = "Participant"
+			};
+
+			arrange.Categories.Add(category);
+			arrange.Users.AddRange(organizer, participant);
+			await arrange.SaveChangesAsync();
+
+			var eventItem = MakeEvent("Capacity Workshop", EventStatus.Published,
+				now.AddDays(5), category.Id, organizer.Id);
+			eventItem.Capacity = 2;
+			arrange.Events.Add(eventItem);
+			await arrange.SaveChangesAsync();
+			publishedId = eventItem.Id;
+
+			arrange.Registrations.Add(new Registration
+			{
+				UserId = participant.Id,
+				EventId = publishedId,
+				CreatedAt = now.AddHours(-1)
+			});
+			await arrange.SaveChangesAsync();
+		}
+
+		await using var verify = database.CreateContext();
+		var controller = CreateController(verify, clock);
+		controller.ControllerContext.HttpContext.User = new ClaimsPrincipal(new ClaimsIdentity());
+
+		var view = Assert.IsType<ViewResult>(await controller.Details(publishedId));
+		var model = Assert.IsType<EventDetailsViewModel>(view.Model);
+
+		Assert.Equal(publishedId, model.EventItem.Id);
+		Assert.Equal(EventStatus.Published, model.EventItem.Status);
+		Assert.Equal(1, model.CurrentRegistrationCount);
+		Assert.Equal(1, model.RemainingCapacity);
+		Assert.False(model.IsCurrentUserRegistered);
+	}
 }

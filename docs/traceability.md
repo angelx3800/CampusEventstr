@@ -106,3 +106,21 @@
 | NFR-REL-001–002 / AC-003 / AC-005 / AC-009–010 | Validación de acciones y pruebas de persistencia | Pasaron las 56 pruebas. Las comprobaciones de base de datos verificaron los cambios autorizados y que los intentos rechazados conservaron los registros. | PARTIAL || NFR-USA-003–004 / NFR-ACC-001–003 | Confirmación, avisos y controles de Manage y Delete | Se verificó el foco visible con Tab y la activación de Delete Draft y Keep Event con Enter. El borrador siguió en la lista. En vista móvil, el aviso y los botones se leyeron completos sin desplazamiento horizontal. | VERIFIED FOR LESSON SLICE |
 
 **Pruebas automatizadas:** `dotnet test .\CampusEvents.slnx` completó 56 pruebas aprobadas y 0 fallidas.
+
+## Lesson 07 — Participant Registration, Capacity, and Reliability
+
+**Fecha:** 2026-12-05
+
+**Entorno:** Windows, .NET 10, SQL Server Express LocalDB y Chrome.
+
+| Requisito | Implementación | Evidencia | Estado |
+| --- | --- | --- | --- |
+| UC-003 / FR-REG-001–005 / BR-REG-001–004 | `RegistrationService`, Register POST e índice único por usuario y evento | Se completaron dos inscripciones. Al ocuparse el último cupo, una cuenta sin inscripción vio el aviso de evento lleno. Las pruebas automatizadas cubrieron duplicados y solicitudes simultáneas por el último cupo. | VERIFIED FOR LESSON SLICE |
+| UC-004 / FR-REG-006–008 / BR-REG-005–006 | My Registrations y Cancel POST limitado al usuario autenticado | Una cancelación devolvió un cupo. Después de cancelar el evento, el segundo participante pudo quitar su inscripción antes de la hora de inicio y el primero conservó la suya. | VERIFIED FOR LESSON SLICE |
+| FR-SRH-004 / FR-SRH-008 | `EventDetailsViewModel` y vista Details | Los conteos cambiaron al inscribirse y cancelar. El enlace directo del evento cancelado siguió mostrando sus detalles y el aviso de cancelación. | VERIFIED FOR LESSON SLICE |
+| FR-EVT-011 / BR-EVT-008 | `DeleteConfirmed` con comprobación de inscripciones | La prueba HTTP confirmó que se rechaza el borrado de un borrador con una inscripción y se conservan ambos registros. | VERIFIED FOR LESSON SLICE |
+| FR-EVT-004 / FR-EVT-006 / BR-EVT-009 | Edit con transacción y validación del mínimo de capacidad | Con dos inscripciones, Edit rechazó una capacidad de 1 y conservó la de 2. Luego aceptó una capacidad de 3 y el evento siguió publicado con un cupo libre. | VERIFIED FOR LESSON SLICE |
+| NFR-REL-001–003 / AC-005 / AC-009 | Restricciones de SQL Server y transacciones coordinadas | Las pruebas verificaron los datos guardados cuando dos solicitudes competían por el último cupo y cuando una inscripción coincidía con un cambio de capacidad. | PARTIAL |
+| AC-004 | Register, My Registrations y Cancel | En Chrome se verificaron la confirmación, la aparición del evento en My Registrations y la recuperación del cupo al cancelar. Se abrió My Registrations con Tab y Enter. | VERIFIED FOR LESSON SLICE |
+| AC-010 | Suite acumulada de pruebas | `dotnet test .\CampusEvents.slnx` reportó 69 pruebas aprobadas y 0 fallidas. | PARTIAL |
+| FR-ACC-006 | Autenticación y comprobación de propiedad | Las pruebas verificaron la redirección a Login, el rechazo de una inscripción sin token y la protección de inscripciones ajenas. | PARTIAL |
