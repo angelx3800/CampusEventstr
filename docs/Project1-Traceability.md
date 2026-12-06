@@ -33,7 +33,8 @@ Date: Pending | Environment / dataset: Pending | Procedure / command or scenario
 | Panel de administrador | Incluye todos los estados y organizadores. Consulta una página de 10, 25 o 50 eventos y conserva la página y el tamaño al regresar de una cancelación. |
 | Detalles e inscripciones | Details calcula la disponibilidad desde las inscripciones guardadas. My Registrations filtra por el usuario conectado. La lista del organizador verifica el acceso al evento antes de consultar a sus participantes. |
 
-**Evidencia:** Revisión del código heredado del commit `3d19af7`. Queda pendiente ejecutar las pruebas de regresión de la Lesson 09.
+**Evidencia:** Revisión del código heredado del commit `3d19af7`. - Control de publicación verificado: en el [PR temporal #2](https://github.com/angelx3800/CampusEventstr/pull/2/checks), 84 pruebas pasaron y solo falló `DeliberateFailureForCiCheck`. GitHub conservó el reporte TRX y omitió la publicación del ZIP.
+- Publicación en el host (AC-012): pendiente para la Lesson 10.
 ## Auditoría de dependencias — Lesson 09
 
 - **Fecha y entorno** — 2026-12-06, Windows, SDK .NET `10.0.404`.
