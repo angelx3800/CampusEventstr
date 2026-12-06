@@ -56,3 +56,10 @@ Se otorgó y retiró el rol Organizer a una cuenta de prueba. También se cancel
 La terminal mostró `OrganizerGrant`, `OrganizerRemoval` y `AdministratorEventCancellation` con resultado `Succeeded`. Los tres registros incluyeron identificadores y el ID de la solicitud. No mostraron nombres, correos, contraseñas ni cookies.
 
 **Estado:** VERIFIED FOR LESSON SLICE para los tres registros revisados. Queda pendiente verificar las marcas de tiempo en UTC.
+## GitHub Actions — Lesson 09
+
+- Ejecución: [CEMS CI — PR #1](https://github.com/angelx3800/CampusEventstr/actions/runs/47694284600)
+- Commit de compilación: `310e549f79d9e1e484c4a13d2b475a9d3a207178`
+- AC-010: `CemsCi.trx` registró 84 pruebas ejecutadas, 84 aprobadas y 0 fallidas con SQL Server LocalDB.
+- Paquete: GitHub Actions generó y subió `cems-release.zip`. El SHA-256 está en [Operations-SOP.md](Operations-SOP.md).
+- Pendiente: comprobar en una rama de prueba que un fallo impide publicar el ZIP. La publicación en el host (AC-012) queda para la Lesson 10.
