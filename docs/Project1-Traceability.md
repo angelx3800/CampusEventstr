@@ -1,0 +1,58 @@
+# Project 1 — CEMS traceability and acceptance evidence
+
+## Requirement status legend
+
+- PLANNED: requirement-related implementation is scheduled.
+- DEFERRED: requirement-related work has an explicit approved deferral.
+- PARTIAL: only part of the required scope is complete or supported by observed results.
+- IMPLEMENTED—UNVERIFIED: implementation exists; the relevant observed check is outstanding.
+- VERIFIED FOR LESSON SLICE: a bounded behavior has been observed successfully.
+- FAILED: an executed check did not meet its expected result.
+
+Place pending procedures in the verification/evidence field and enter their observed results after execution.
+
+## Requirement and acceptance records
+
+| Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
+| --- | --- | --- | --- | --- |
+| AC-010 | `tests/CampusEvents.Tests/` | El 2026-12-06, `dotnet test .\CampusEvents.slnx` reportó 84 pruebas aprobadas en Windows con .NET 10 y SQL Server Express LocalDB. | VERIFIED FOR LESSON SLICE | Suite local de regresión de la Lesson 09. |
+| AC-012 | Release publication; approved host | NOT EXECUTED | PARTIAL | Host, URL, migration, and live smoke evidence pending. |
+
+Consulta [traceability.md](traceability.md) para ver los registros fechados de las Lessons 01–08.
+
+
+## Evidence context
+
+Date: Pending | Environment / dataset: Pending | Procedure / command or scenario: Pending | Observed outcome: Not executed | Commit / repository reference: Pending
+
+## Revisión de consultas — Lesson 09
+
+| Pantalla | Hallazgo de la revisión de código |
+| --- | --- |
+| Catálogo público | Filtra eventos publicados que aún no han comenzado, aplica la búsqueda y la categoría, y luego cuenta y pagina los resultados. Los enlaces conservan la búsqueda, la categoría y el tamaño de página. |
+| Panel de administrador | Incluye todos los estados y organizadores. Consulta una página de 10, 25 o 50 eventos y conserva la página y el tamaño al regresar de una cancelación. |
+| Detalles e inscripciones | Details calcula la disponibilidad desde las inscripciones guardadas. My Registrations filtra por el usuario conectado. La lista del organizador verifica el acceso al evento antes de consultar a sus participantes. |
+
+**Evidencia:** Revisión del código heredado del commit `3d19af7`. Queda pendiente ejecutar las pruebas de regresión de la Lesson 09.
+## Auditoría de dependencias — Lesson 09
+
+- **Fecha y entorno** — 2026-12-06, Windows, SDK .NET `10.0.404`.
+- **Alcance** — Dependencias directas y transitivas de `CampusEvents` y `CampusEvents.Tests`.
+- **Fuentes consultadas** — NuGet.org y el origen local de paquetes del SDK.
+- **Resultado** — NuGet reportó cero paquetes vulnerables en ambos proyectos con las fuentes consultadas.
+
+Comandos ejecutados:
+
+```powershell
+dotnet package list --project .\CampusEvents\CampusEvents.csproj --vulnerable --include-transitive
+dotnet package list --project .\tests\CampusEvents.Tests\CampusEvents.Tests.csproj --vulnerable --include-transitive
+
+## Verificación de registros de seguridad — Lesson 09
+
+**Entorno:** Windows, aplicación local y datos de prueba.
+
+Se otorgó y retiró el rol Organizer a una cuenta de prueba. También se canceló un evento de prueba desde el panel de administrador.
+
+La terminal mostró `OrganizerGrant`, `OrganizerRemoval` y `AdministratorEventCancellation` con resultado `Succeeded`. Los tres registros incluyeron identificadores y el ID de la solicitud. No mostraron nombres, correos, contraseñas ni cookies.
+
+**Estado:** VERIFIED FOR LESSON SLICE para los tres registros revisados. Queda pendiente verificar las marcas de tiempo en UTC.

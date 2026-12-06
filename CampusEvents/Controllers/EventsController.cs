@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using System.Linq;
+using CampusEvents.Services;
 
 namespace CampusEvents.Controllers;
 
@@ -221,16 +222,18 @@ public class EventsController : Controller
             return Challenge();
         }
 
-        var eventItem = await _context.Events.FirstOrDefaultAsync(item =>
-            item.Id == id && item.OrganizerId == organizer.Id);
+        await using var transaction = await _context.Database.BeginTransactionAsync();
+        var eventItem = await LoadOwnedEventForUpdateAsync(id, organizer.Id);
 
         if (eventItem is null)
         {
+            await transaction.RollbackAsync();
             return EventNotFound();
         }
 
         if (eventItem.Status != EventStatus.Draft)
         {
+            await transaction.RollbackAsync();
             TempData["ErrorMessage"] = "Only a Draft Event can be published.";
             return RedirectToAction(nameof(Manage));
         }
@@ -239,17 +242,18 @@ public class EventsController : Controller
 
         if (eventItem.StartDateTime <= now)
         {
+            await transaction.RollbackAsync();
             TempData["ErrorMessage"] = "A Draft Event can be published only before its start date and time.";
             return RedirectToAction(nameof(Manage));
         }
 
         eventItem.Status = EventStatus.Published;
         await _context.SaveChangesAsync();
+        await transaction.CommitAsync();
 
         TempData["StatusMessage"] = $"{eventItem.Title} was published.";
         return RedirectToAction(nameof(Manage));
     }
-
     [HttpPost]
     [Authorize(Roles = RoleNames.Organizer)]
     [ValidateAntiForgeryToken]
@@ -262,16 +266,18 @@ public class EventsController : Controller
             return Challenge();
         }
 
-        var eventItem = await _context.Events.FirstOrDefaultAsync(item =>
-            item.Id == id && item.OrganizerId == organizer.Id);
+        await using var transaction = await _context.Database.BeginTransactionAsync();
+        var eventItem = await LoadOwnedEventForUpdateAsync(id, organizer.Id);
 
         if (eventItem is null)
         {
+            await transaction.RollbackAsync();
             return EventNotFound();
         }
 
         if (eventItem.Status != EventStatus.Published)
         {
+            await transaction.RollbackAsync();
             TempData["ErrorMessage"] = "Only a Published Event can be cancelled.";
             return RedirectToAction(nameof(Manage));
         }
@@ -280,12 +286,14 @@ public class EventsController : Controller
 
         if (eventItem.StartDateTime <= now)
         {
+            await transaction.RollbackAsync();
             TempData["ErrorMessage"] = "A Published Event can be cancelled only before it starts.";
             return RedirectToAction(nameof(Manage));
         }
 
         eventItem.Status = EventStatus.Cancelled;
         await _context.SaveChangesAsync();
+        await transaction.CommitAsync();
 
         TempData["StatusMessage"] = $"{eventItem.Title} was cancelled.";
         return RedirectToAction(nameof(Manage));
@@ -607,15 +615,11 @@ public class EventsController : Controller
         return View(model);
     }
 
-    private Task<Event?> LoadOwnedEventForUpdateAsync(int id, string organizerId)
+    private async Task<Event?> LoadOwnedEventForUpdateAsync(int id, string organizerId)
     {
-        return _context.Events.FromSqlInterpolated($@"
-            SELECT *
-            FROM [Events] WITH (UPDLOCK, HOLDLOCK)
-            WHERE [Id] = {id}
-              AND [OrganizerId] = {organizerId}").SingleOrDefaultAsync();
+        var eventItem = await EventWriteLock.LoadAsync(_context, id);
+        return eventItem?.OrganizerId == organizerId ? eventItem : null;
     }
-
     private ViewResult EventNotFound()
     {
         Response.StatusCode = StatusCodes.Status404NotFound;
