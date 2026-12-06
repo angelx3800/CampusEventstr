@@ -124,3 +124,22 @@
 | AC-004 | Register, My Registrations y Cancel | En Chrome se verificaron la confirmación, la aparición del evento en My Registrations y la recuperación del cupo al cancelar. Se abrió My Registrations con Tab y Enter. | VERIFIED FOR LESSON SLICE |
 | AC-010 | Suite acumulada de pruebas | `dotnet test .\CampusEvents.slnx` reportó 69 pruebas aprobadas y 0 fallidas. | PARTIAL |
 | FR-ACC-006 | Autenticación y comprobación de propiedad | Las pruebas verificaron la redirección a Login, el rechazo de una inscripción sin token y la protección de inscripciones ajenas. | PARTIAL |
+## Lesson 08 — Organizer Oversight and Administrator Workflows
+
+**Fecha:** 2026-12-06
+
+**Entorno:** Windows, .NET 10, SQL Server Express LocalDB y Chrome.
+
+| Requisito | Implementación | Evidencia | Estado |
+| --- | --- | --- | --- |
+| UC-006 / FR-REG-009–010 | `EventsController.Registrations` y vista Event Registrations | El Organizer vio los datos del participante y los conteos de su evento. Las pruebas HTTP comprobaron que un Organizer sin acceso recibe 404 y que una cuenta con ambos roles puede consultar inscripciones de otro organizador. | VERIFIED FOR LESSON SLICE |
+| FR-ADM-001 / BR-AUT-003–004 | Controladores `Admin`, `AdminUsers` y `AdminCategories` protegidos por rol | Las pruebas HTTP comprobaron que una cuenta Participant recibe Access Denied en las cuatro rutas administrativas. | VERIFIED FOR LESSON SLICE |
+| FR-ADM-002 / UC-007 | `GrantOrganizer` y `RemoveOrganizer` | En sesiones nuevas, la cuenta de prueba obtuvo acceso a Organizer Events al recibir el rol y recibió Access Denied tras perderlo. La prueba automatizada comprobó que se conservaron la identidad y el propietario del evento. | VERIFIED FOR LESSON SLICE |
+| FR-ADM-003 / UC-008 | Panel paginado de eventos de administración | El panel mostró eventos Draft, Published y Cancelled con su organizador. Se probaron tamaños de página de 25 y 50 y se rechazó el tamaño 7. Quedó pendiente la navegación manual con 57 eventos. | PARTIAL |
+| FR-ADM-004 / FR-EVT-010 / UC-008 | `AdminController.CancelEvent` | Al cancelar un evento de prueba de otro organizador, quedó como Cancelled con el mismo propietario. Las pruebas cubrieron el rechazo por estado, hora de inicio y ausencia de token antiforgery. | VERIFIED FOR LESSON SLICE |
+| FR-ADM-005–006 / BR-CAT-001 | Formularios de categorías y migración `EnforceCategoryNameUniqueness` | En SSMS se comprobaron `nvarchar(100)` e `IX_Categories_Name`. El formulario rechazó `music lesson 08` cuando ya existía `Music Lesson 08`. Las pruebas cubrieron duplicados al crear y editar, y el rechazo por el índice de SQL Server. | VERIFIED FOR LESSON SLICE |
+| FR-ADM-007 / BR-CAT-002 | Confirmación de borrado y clave foránea restrictiva | La vista avisó que una categoría en uso no podía borrarse. La categoría libre de prueba se eliminó. La prueba HTTP confirmó que la categoría en uso y su evento se conservaron. | VERIFIED FOR LESSON SLICE |
+| FR-ACC-006 / AC-006–007 | Controles de acceso por rol y propietario | Las pruebas HTTP cubrieron las rutas de Participant, Organizer y Administrator que se verificaron en esta lección. | PARTIAL |
+| AC-005 / AC-009–010 | Migración, controles de integridad y suite acumulada | La migración se aplicó y `dotnet test .\CampusEvents.slnx` reportó 84 pruebas aprobadas. | PARTIAL |
+
+**Accesibilidad:** En Category Management se comprobó el foco visible con Tab y que los nombres y botones se leyeran completos en vista móvil, sin desplazamiento horizontal.

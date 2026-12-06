@@ -493,7 +493,9 @@ textarea:focus-visible {
 		flex: 1 1 100%;
 	}
 }
-.status-message, .error-message {
+
+.status-message,
+.error-message {
 	padding: 0.75rem 1rem;
 	margin-bottom: 1rem;
 	border: 1px solid currentColor;
@@ -521,7 +523,9 @@ textarea:focus-visible {
 	cursor: pointer;
 }
 
-.button-danger:focus-visible, .button-primary:focus-visible, .button-secondary:focus-visible {
+.button-danger:focus-visible,
+.button-primary:focus-visible,
+.button-secondary:focus-visible {
 	outline: 3px solid currentColor;
 	outline-offset: 2px;
 }
@@ -532,6 +536,7 @@ textarea:focus-visible {
 	border: 1px solid currentColor;
 	border-radius: 0.35rem;
 }
+
 .registration-list {
 	display: grid;
 	gap: 1rem;
@@ -544,5 +549,21 @@ textarea:focus-visible {
 }
 
 .registration-item h2 {
+	margin-top: 0;
+}
+
+.management-list {
+	display: grid;
+	gap: 1rem;
+}
+
+.management-card {
+	padding: 1rem;
+	border: 1px solid currentColor;
+	border-radius: 0.35rem;
+}
+
+.management-card h2,
+.management-card h3 {
 	margin-top: 0;
 }

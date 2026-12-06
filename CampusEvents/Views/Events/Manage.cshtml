@@ -68,6 +68,8 @@ else
                 </div>
 
                 <div class="event-actions">
+                    <a asp-controller="Events" asp-action="Registrations" asp-route-id="@eventItem.Id"
+	                class="button-secondary">View Registrations</a>
                     @if (eventItem.Status == EventStatus.Draft)
                     {
                         <a asp-controller="Events"
