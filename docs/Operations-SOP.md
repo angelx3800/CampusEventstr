@@ -8,7 +8,7 @@
 | Verificar | Abrir el catálogo, probar el inicio de sesión y comprobar los flujos de Organizer y Participant con datos de prueba. Confirmar los permisos y que los cambios esperados se guarden en SQL Server. | Resultados de las pruebas, versión del esquema e IDs de solicitud para las fallas observadas. |
 | Responder | Si falla el arranque o una prueba crítica, detener el despliegue y avisar al operador. Si el esquema sigue siendo compatible, volver a la versión anterior de la aplicación. Si hay pérdida de datos o incompatibilidad, coordinar la recuperación con el DBA. | Falla observada, evidencia, responsable y decisión tomada. |
 
-**Estado:** Procedimiento preparado. La verificación en el host publicado sigue pendiente.
+**Estado** — Despliegue manual y por GitHub Actions verificados en Azure. El 9 de diciembre de 2026, [CEMS Azure Deploy #1](https://github.com/angelx3800/CampusEventstr/actions/runs/48306674956) pasó las pruebas, desplegó el commit 8976069 y verificó /Events.
 
 ## Paquete Release local — Lesson 09
 
@@ -25,4 +25,4 @@
 - Artefacto: `cems-release.zip`
 - SHA-256: `4EBC40CF350B6D61BFDD748A40816900E5B23878FE24DB6C5C041C641C5E4F65`
 - Commit de compilación: `310e549f79d9e1e484c4a13d2b475a9d3a207178`
-- Despliegue: pendiente para la Lesson 10.
+- Consulta la evidencia de Azure en [RTM.MD](../RTM.MD).

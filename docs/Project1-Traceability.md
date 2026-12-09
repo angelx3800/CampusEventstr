@@ -16,14 +16,14 @@ Place pending procedures in the verification/evidence field and enter their obse
 | Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
 | --- | --- | --- | --- | --- |
 | AC-010 | `tests/CampusEvents.Tests/` | El 2026-12-06, `dotnet test .\CampusEvents.slnx` reportó 84 pruebas aprobadas en Windows con .NET 10 y SQL Server Express LocalDB. | VERIFIED FOR LESSON SLICE | Suite local de regresión de la Lesson 09. |
-| AC-012 | Release publication; approved host | NOT EXECUTED | PARTIAL | Host, URL, migration, and live smoke evidence pending. |
+| AC-012 | Azure App Service y GitHub Actions | El 9 de diciembre de 2026, [CEMS Azure Deploy #1](https://github.com/angelx3800/CampusEventstr/actions/runs/48306674956) pasó las pruebas, desplegó el commit 8976069 y verificó /Events. | PARTIAL | Consulta [RTM.MD](../RTM.MD) para las pruebas de aceptación. |
 
 Consulta [traceability.md](traceability.md) para ver los registros fechados de las Lessons 01–08.
 
 
 ## Evidence context
 
-Date: Pending | Environment / dataset: Pending | Procedure / command or scenario: Pending | Observed outcome: Not executed | Commit / repository reference: Pending
+Consulta el [contexto de la evidencia](../RTM.MD#contexto-de-la-evidencia).
 
 ## Revisión de consultas — Lesson 09
 
@@ -34,7 +34,7 @@ Date: Pending | Environment / dataset: Pending | Procedure / command or scenario
 | Detalles e inscripciones | Details calcula la disponibilidad desde las inscripciones guardadas. My Registrations filtra por el usuario conectado. La lista del organizador verifica el acceso al evento antes de consultar a sus participantes. |
 
 **Evidencia:** Revisión del código heredado del commit `3d19af7`. - Control de publicación verificado: en el [PR temporal #2](https://github.com/angelx3800/CampusEventstr/pull/2/checks), 84 pruebas pasaron y solo falló `DeliberateFailureForCiCheck`. GitHub conservó el reporte TRX y omitió la publicación del ZIP.
-- Publicación en el host (AC-012): pendiente para la Lesson 10.
+- La evidencia del despliegue está en la lección 10 de [RTM.MD](../RTM.MD).
 ## Auditoría de dependencias — Lesson 09
 
 - **Fecha y entorno** — 2026-12-06, Windows, SDK .NET `10.0.404`.
@@ -47,6 +47,7 @@ Comandos ejecutados:
 ```powershell
 dotnet package list --project .\CampusEvents\CampusEvents.csproj --vulnerable --include-transitive
 dotnet package list --project .\tests\CampusEvents.Tests\CampusEvents.Tests.csproj --vulnerable --include-transitive
+```
 
 ## Verificación de registros de seguridad — Lesson 09
 
@@ -63,7 +64,7 @@ La terminal mostró `OrganizerGrant`, `OrganizerRemoval` y `AdministratorEventCa
 - Commit de compilación: `310e549f79d9e1e484c4a13d2b475a9d3a207178`
 - AC-010: `CemsCi.trx` registró 84 pruebas ejecutadas, 84 aprobadas y 0 fallidas con SQL Server LocalDB.
 - Paquete: GitHub Actions generó y subió `cems-release.zip`. El SHA-256 está en [Operations-SOP.md](Operations-SOP.md).
-- Pendiente: comprobar en una rama de prueba que un fallo impide publicar el ZIP. La publicación en el host (AC-012) queda para la Lesson 10.
+- El bloqueo de publicación se verificó en el [PR #2](https://github.com/angelx3800/CampusEventstr/pull/2/checks).
 
 El 8 de diciembre de 2026 desplegué CampusEvents manualmente en Azure App Service. Verifiqué que el catálogo público mostrara «Feria de Tecnología CEMS» y que un participante pudiera inscribirse, cancelar y volver a inscribirse. La inscripción se conservó después de reiniciar la aplicación. Al cancelar quedaron 5 plazas disponibles y al volver a inscribirse quedaron 4.
 
