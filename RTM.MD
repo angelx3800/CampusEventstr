@@ -1,70 +1,76 @@
-# Project 1 — CEMS traceability and acceptance evidence
+# Proyecto 1 — Trazabilidad y evidencia de aceptación de CEMS
 
-## Requirement status legend
+## Leyenda de estados de los requisitos
 
-- PLANNED: requirement-related implementation is scheduled.
-- DEFERRED: requirement-related work has an explicit approved deferral.
-- PARTIAL: only part of the required scope is complete or supported by observed results.
-- IMPLEMENTED—UNVERIFIED: implementation exists; the relevant observed check is outstanding.
-- VERIFIED FOR LESSON SLICE: a bounded behavior has been observed successfully.
-- FAILED: an executed check did not meet its expected result.
+- **PLANIFICADO** — El trabajo relacionado con el requisito está programado.
+- **APLAZADO** — El trabajo se pospuso con aprobación explícita.
+- **PARCIAL** — Solo se completó o se verificó parte del alcance requerido.
+- **IMPLEMENTADO, PENDIENTE DE VERIFICACIÓN** — La implementación existe y aún queda por ejecutar la comprobación correspondiente.
+- **VERIFICADO PARA EL ALCANCE DE LA LECCIÓN** — Se observó correctamente el comportamiento evaluado en esa lección.
+- **FALLIDO** — La comprobación se ejecutó y el resultado fue distinto del esperado.
 
-Place pending procedures in the verification/evidence field and enter their observed results after execution.
+Anota los procedimientos pendientes en la columna de verificación y evidencia. Registra los resultados observados después de ejecutar cada prueba.
 
-## Requirement and acceptance records
+## Registro de requisitos y pruebas de aceptación
 
-| Requirement / Reference | Implementation / Artifact | Verification / Evidence | Status | Notes |
+| Requisito o referencia | Implementación o artefacto | Verificación y evidencia | Estado | Notas |
 | --- | --- | --- | --- | --- |
-| AC-010 | `tests/CampusEvents.Tests/` | El 2026-12-06, `dotnet test .\CampusEvents.slnx` reportó 84 pruebas aprobadas en Windows con .NET 10 y SQL Server Express LocalDB. | VERIFIED FOR LESSON SLICE | Suite local de regresión de la Lesson 09. |
-| AC-012 | Release publication; approved host | NOT EXECUTED | PARTIAL | Host, URL, migration, and live smoke evidence pending. |
+| AC-010 | `tests/CampusEvents.Tests/` | El 6 de diciembre de 2026, `dotnet test .\CampusEvents.slnx` reportó 84 pruebas aprobadas en Windows con .NET 10 y SQL Server Express LocalDB. | VERIFICADO PARA EL ALCANCE DE LA LECCIÓN | Suite local de regresión de la lección 09. |
+| AC-012 | Azure App Service y GitHub Actions | El 9 de diciembre de 2026, [CEMS Azure Deploy #1](https://github.com/angelx3800/CampusEventstr/actions/runs/48306674956) terminó con éxito en `main` para el commit `8976069`. Pasaron las pruebas, el despliegue y la comprobación de `/Events`. | PARCIAL | El despliegue quedó verificado. Aún quedan comprobaciones de aceptación por documentar. |
 
-Consulta [traceability.md](traceability.md) para ver los registros fechados de las Lessons 01–08.
+Consulta [traceability.md](traceability.md) para ver los registros fechados de las lecciones 01 a 08.
 
+## Contexto de la evidencia
 
-## Evidence context
+- **Fechas** — 6, 8 y 9 de diciembre de 2026.
+- **Entornos** — Windows con SQL Server Express LocalDB para la regresión local, GitHub Actions para la integración y el despliegue, y Azure App Service con Azure SQL para las pruebas en la aplicación publicada.
+- **Datos de prueba** — Cuentas y eventos ficticios.
+- **Resultados y referencias** — Se documentan en las secciones de cada lección.
 
-Date: Pending | Environment / dataset: Pending | Procedure / command or scenario: Pending | Observed outcome: Not executed | Commit / repository reference: Pending
+## Revisión de consultas — Lección 09
 
-## Revisión de consultas — Lesson 09
-
-| Pantalla | Hallazgo de la revisión de código |
+| Pantalla | Hallazgo de la revisión del código |
 | --- | --- |
-| Catálogo público | Filtra eventos publicados que aún no han comenzado, aplica la búsqueda y la categoría, y luego cuenta y pagina los resultados. Los enlaces conservan la búsqueda, la categoría y el tamaño de página. |
-| Panel de administrador | Incluye todos los estados y organizadores. Consulta una página de 10, 25 o 50 eventos y conserva la página y el tamaño al regresar de una cancelación. |
-| Detalles e inscripciones | Details calcula la disponibilidad desde las inscripciones guardadas. My Registrations filtra por el usuario conectado. La lista del organizador verifica el acceso al evento antes de consultar a sus participantes. |
+| Catálogo público | Filtra los eventos publicados que aún no han comenzado, aplica la búsqueda y la categoría, y luego cuenta y pagina los resultados. Los enlaces conservan la búsqueda, la categoría y el tamaño de página. |
+| Panel de administrador | Incluye todos los estados y organizadores. Consulta páginas de 10, 25 o 50 eventos y conserva la página y el tamaño al regresar de una cancelación. |
+| Detalles e inscripciones | La vista de detalles calcula la disponibilidad a partir de las inscripciones guardadas. La página de inscripciones filtra los resultados por el usuario conectado. La lista del organizador verifica el acceso al evento antes de consultar a sus participantes. |
 
-**Evidencia:** Revisión del código heredado del commit `3d19af7`. - Control de publicación verificado: en el [PR temporal #2](https://github.com/angelx3800/CampusEventstr/pull/2/checks), 84 pruebas pasaron y solo falló `DeliberateFailureForCiCheck`. GitHub conservó el reporte TRX y omitió la publicación del ZIP.
-- Publicación en el host (AC-012): pendiente para la Lesson 10.
-## Auditoría de dependencias — Lesson 09
+- **Evidencia** — Se revisó el código heredado del commit `3d19af7`.
+- **Control de publicación** — En el [PR temporal #2](https://github.com/angelx3800/CampusEventstr/pull/2/checks), pasaron 84 pruebas y solo falló `DeliberateFailureForCiCheck`. GitHub conservó el reporte TRX y omitió la publicación del ZIP.
 
-- **Fecha y entorno** — 2026-12-06, Windows, SDK .NET `10.0.404`.
+## Auditoría de dependencias — Lección 09
+
+- **Fecha y entorno** — 6 de diciembre de 2026, Windows y SDK de .NET `10.0.404`.
 - **Alcance** — Dependencias directas y transitivas de `CampusEvents` y `CampusEvents.Tests`.
 - **Fuentes consultadas** — NuGet.org y el origen local de paquetes del SDK.
 - **Resultado** — NuGet reportó cero paquetes vulnerables en ambos proyectos con las fuentes consultadas.
 
-Comandos ejecutados:
+Se ejecutaron los siguientes comandos.
 
 ```powershell
 dotnet package list --project .\CampusEvents\CampusEvents.csproj --vulnerable --include-transitive
 dotnet package list --project .\tests\CampusEvents.Tests\CampusEvents.Tests.csproj --vulnerable --include-transitive
+```
 
-## Verificación de registros de seguridad — Lesson 09
+## Verificación de registros de seguridad — Lección 09
 
-**Entorno:** Windows, aplicación local y datos de prueba.
+Las pruebas se realizaron en Windows con la aplicación local y datos ficticios. Se otorgó y retiró el rol de organizador a una cuenta de prueba. También se canceló un evento de prueba desde el panel de administrador.
 
-Se otorgó y retiró el rol Organizer a una cuenta de prueba. También se canceló un evento de prueba desde el panel de administrador.
+La terminal mostró `OrganizerGrant`, `OrganizerRemoval` y `AdministratorEventCancellation` con el resultado `Succeeded`. Los tres registros incluyeron identificadores y el ID de la solicitud. Los nombres, correos, contraseñas y cookies quedaron fuera de los registros revisados.
 
-La terminal mostró `OrganizerGrant`, `OrganizerRemoval` y `AdministratorEventCancellation` con resultado `Succeeded`. Los tres registros incluyeron identificadores y el ID de la solicitud. No mostraron nombres, correos, contraseñas ni cookies.
+**Estado** — Verificado para el alcance de la lección en los tres registros revisados. Queda pendiente verificar las marcas de tiempo en UTC.
 
-**Estado:** VERIFIED FOR LESSON SLICE para los tres registros revisados. Queda pendiente verificar las marcas de tiempo en UTC.
-## GitHub Actions — Lesson 09
+## GitHub Actions — Lección 09
 
-- Ejecución: [CEMS CI — PR #1](https://github.com/angelx3800/CampusEventstr/actions/runs/47694284600)
-- Commit de compilación: `310e549f79d9e1e484c4a13d2b475a9d3a207178`
-- AC-010: `CemsCi.trx` registró 84 pruebas ejecutadas, 84 aprobadas y 0 fallidas con SQL Server LocalDB.
-- Paquete: GitHub Actions generó y subió `cems-release.zip`. El SHA-256 está en [Operations-SOP.md](Operations-SOP.md).
-- Pendiente: comprobar en una rama de prueba que un fallo impide publicar el ZIP. La publicación en el host (AC-012) queda para la Lesson 10.
+- **Ejecución** — [CEMS CI — PR #1](https://github.com/angelx3800/CampusEventstr/actions/runs/47694284600).
+- **Commit de compilación** — `310e549f79d9e1e484c4a13d2b475a9d3a207178`.
+- **AC-010** — `CemsCi.trx` registró 84 pruebas ejecutadas, 84 aprobadas y 0 fallidas con SQL Server LocalDB.
+- **Paquete** — GitHub Actions generó y subió `cems-release.zip`. La huella SHA-256 está en [Operations-SOP.md](docs/Operations-SOP.md).
 
-El 8 de diciembre de 2026 desplegué CampusEvents manualmente en Azure App Service. Verifiqué que el catálogo público mostrara «Feria de Tecnología CEMS» y que un participante pudiera inscribirse, cancelar y volver a inscribirse. La inscripción se conservó después de reiniciar la aplicación. Al cancelar quedaron 5 plazas disponibles y al volver a inscribirse quedaron 4.
+## Evidencia de despliegue — Lección 10
 
-El participante recibió Access denied al abrir /AdminUsers. El organizador pudo consultar los inscritos de su propio evento y recibió Event Not Found al intentar consultar los de un evento ajeno. El Administrador pudo ver los eventos en el panel de supervisión. La cuenta con ambos roles pudo consultar los inscritos de la feria. La cancelación administrativa se probó con un segundo evento, que conservó su organizador y quedó en estado Cancelled.
+El 8 de diciembre de 2026 desplegué CampusEvents manualmente en Azure App Service. Verifiqué que el [catálogo público](https://cems-lesson10-web-hrhzeehweqbkaqhf.spaincentral-01.azurewebsites.net/Events) mostrara «Feria de Tecnología CEMS» y que un participante pudiera inscribirse, cancelar y volver a inscribirse. La inscripción se conservó después de reiniciar la aplicación. Al cancelar quedaron 5 plazas disponibles y al volver a inscribirse quedaron 4.
+
+El participante recibió el mensaje `Access denied` al abrir `/AdminUsers`. El organizador pudo consultar la lista de inscritos de su propio evento y recibió `Event Not Found` al intentar consultar la de un evento ajeno. El administrador pudo ver los eventos en el panel de supervisión. La cuenta con los roles de organizador y administrador pudo consultar la lista de inscritos de la feria. Probé la cancelación administrativa con un segundo evento, que quedó en estado `Cancelled` y conservó su organizador original.
+
+El 9 de diciembre de 2026, [CEMS Azure Deploy #1](https://github.com/angelx3800/CampusEventstr/actions/runs/48306674956) terminó con éxito en `main` para el commit `8976069`. La ejecución pasó las pruebas, desplegó la aplicación en Azure y comprobó que `/Events` respondiera correctamente.
