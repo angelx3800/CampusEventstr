@@ -6,8 +6,11 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using System.Threading.RateLimiting;
+using CampusEvents.Security;
 
-var builder = WebApplication.CreateBuilder(args);
+var forAzure = args is ["--create-first-admin-azure"];
+var createFirstAdmin = forAzure || args is ["--create-first-admin"];
+var builder = WebApplication.CreateBuilder(createFirstAdmin ? Array.Empty<string>() : args);
 
 builder.Services.AddControllersWithViews();
 
@@ -80,7 +83,12 @@ builder.Services.AddHttpLogging(options =>
 });
 
 var app = builder.Build();
-
+if (createFirstAdmin)
+{
+    await using var commandApp = app;
+    Environment.ExitCode = await FirstAdministrator.RunAsync(app.Services, connectionString, forAzure);
+    return;
+}
 app.UseHttpLogging();
 
 if (!app.Environment.IsDevelopment())

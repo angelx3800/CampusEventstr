@@ -64,3 +64,7 @@ La terminal mostró `OrganizerGrant`, `OrganizerRemoval` y `AdministratorEventCa
 - AC-010: `CemsCi.trx` registró 84 pruebas ejecutadas, 84 aprobadas y 0 fallidas con SQL Server LocalDB.
 - Paquete: GitHub Actions generó y subió `cems-release.zip`. El SHA-256 está en [Operations-SOP.md](Operations-SOP.md).
 - Pendiente: comprobar en una rama de prueba que un fallo impide publicar el ZIP. La publicación en el host (AC-012) queda para la Lesson 10.
+
+El 8 de diciembre de 2026 desplegué CampusEvents manualmente en Azure App Service. Verifiqué que el catálogo público mostrara «Feria de Tecnología CEMS» y que un participante pudiera inscribirse, cancelar y volver a inscribirse. La inscripción se conservó después de reiniciar la aplicación. Al cancelar quedaron 5 plazas disponibles y al volver a inscribirse quedaron 4.
+
+El participante recibió Access denied al abrir /AdminUsers. El organizador pudo consultar los inscritos de su propio evento y recibió Event Not Found al intentar consultar los de un evento ajeno. El Administrador pudo ver los eventos en el panel de supervisión. La cuenta con ambos roles pudo consultar los inscritos de la feria. La cancelación administrativa se probó con un segundo evento, que conservó su organizador y quedó en estado Cancelled.
