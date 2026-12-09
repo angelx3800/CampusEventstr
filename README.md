@@ -2,7 +2,7 @@
 
 Proyecto 1 de COMP2052. CampusEvents es una aplicación web creada con ASP.NET Core MVC, .NET 10, Entity Framework Core y SQL Server.
 
-**[Abrir CampusEvents en Azure](https://cems-lesson10-web-hrhzeehweqbkaqhf.spaincentral-01.azurewebsites.net/Events)**
+[**Abrir CampusEvents en Azure**](https://cems-lesson10-web-hrhzeehweqbkaqhf.spaincentral-01.azurewebsites.net/Events)
 
 ## Funciones de la aplicación
 
@@ -52,7 +52,7 @@ Abre la dirección que imprime la terminal y selecciona **Events**.
 
 ## Despliegue en Azure
 
-El entorno publicado usa Azure App Service y Azure SQL. Para preparar otro entorno, consulta el [procedimiento de operaciones](docs/Operations-SOP.md). Allí se documenta la configuración del host y de la base de datos. Guarda la cadena de conexión con permisos limitados en App Service y configura el entorno como `Production`.
+El entorno publicado usa Azure App Service y Azure SQL. Para preparar otro entorno, consulta el [procedimiento de operaciones](https://github.com/angelx3800/CampusEventstr/blob/main/docs/Operations-SOP.md). Allí se documenta la configuración del host y de la base de datos. Guarda la cadena de conexión con permisos limitados en App Service y configura el entorno como `Production`.
 
 El repositorio incluye dos flujos de GitHub Actions.
 
@@ -61,15 +61,15 @@ El repositorio incluye dos flujos de GitHub Actions.
 
 Para habilitar el despliegue desde otro repositorio, configura la identidad federada con permiso sobre la aplicación web y registra `AZURE_CLIENT_ID`, `AZURE_TENANT_ID` y `AZURE_SUBSCRIPTION_ID` en los secretos de GitHub Actions. Ajusta el nombre de la aplicación y su URL en el flujo de despliegue si usas otro host.
 
-- [Flujo de integración continua](.github/workflows/cems-ci.yml)
-- [Flujo de despliegue](.github/workflows/cems-deploy-azure.yml)
+- [Flujo de integración continua](https://github.com/angelx3800/CampusEventstr/blob/main/.github/workflows/cems-ci.yml)
+- [Flujo de despliegue](https://github.com/angelx3800/CampusEventstr/blob/main/.github/workflows/cems-deploy-azure.yml)
 - [Evidencia del despliegue exitoso en Azure](https://github.com/angelx3800/CampusEventstr/actions/runs/48306674956)
 
 ## Documentación del proyecto
 
-- [Matriz de trazabilidad de requisitos y evidencia de aceptación](RTM.MD)
-- [Evidencia de las lecciones 01 a 08](docs/traceability.md)
-- [Trazabilidad y evidencia de las lecciones 09 y 10](docs/Project1-Traceability.md)
-- [Preparación para producción](docs/Production-Readiness.md)
-- [Procedimiento de operaciones y despliegue](docs/Operations-SOP.md)
-- [Recuperación y respuesta a incidentes](docs/Recovery-and-Incident-Response.md)
+- [Matriz de trazabilidad de requisitos y evidencia de aceptación](https://github.com/angelx3800/CampusEventstr/blob/main/RTM.MD)
+- [Evidencia de las lecciones 01 a 08](https://github.com/angelx3800/CampusEventstr/blob/main/docs/traceability.md)
+- [Trazabilidad y evidencia de las lecciones 09 y 10](https://github.com/angelx3800/CampusEventstr/blob/main/docs/Project1-Traceability.md)
+- [Preparación para producción](https://github.com/angelx3800/CampusEventstr/blob/main/docs/Production-Readiness.md)
+- [Procedimiento de operaciones y despliegue](https://github.com/angelx3800/CampusEventstr/blob/main/docs/Operations-SOP.md)
+- [Recuperación y respuesta a incidentes](https://github.com/angelx3800/CampusEventstr/blob/main/docs/Recovery-and-Incident-Response.md)
