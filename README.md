@@ -24,6 +24,7 @@ Ejecuta estos comandos en PowerShell.
 git clone https://github.com/angelx3800/CampusEventstr.git
 cd CampusEventstr
 sqllocaldb start MSSQLLocalDB
+dotnet tool restore
 dotnet restore .\CampusEvents.slnx
 dotnet build .\CampusEvents.slnx
 dotnet test .\CampusEvents.slnx
