@@ -16,7 +16,7 @@ Anota los procedimientos pendientes en la columna de verificación y evidencia. 
 | Requisito o referencia | Implementación o artefacto | Verificación y evidencia | Estado | Notas |
 | --- | --- | --- | --- | --- |
 | AC-010 | `tests/CampusEvents.Tests/` | El 6 de diciembre de 2026, `dotnet test .\CampusEvents.slnx` reportó 84 pruebas aprobadas en Windows con .NET 10 y SQL Server Express LocalDB. | VERIFICADO PARA EL ALCANCE DE LA LECCIÓN | Suite local de regresión de la lección 09. |
-| AC-012 | Azure App Service y GitHub Actions | El 9 de diciembre de 2026, [CEMS Azure Deploy #1](https://github.com/angelx3800/CampusEventstr/actions/runs/48306674956) terminó con éxito en `main` para el commit `8976069`. Pasaron las pruebas, el despliegue y la comprobación de `/Events`. | PARCIAL | Despliegue y comprobación del catálogo confirmados. Paginación pública y administrativa con varias páginas confirmada. La sesión de administrador se conservó tras el reinicio. Kudu confirmó la carpeta de claves de Data Protection. Se revisaron los registros del host durante el reinicio. La aceptación completa sigue pendiente de la demostración de los flujos que aún no tienen evidencia en Azure. |
+| AC-012 | Azure App Service y GitHub Actions | El 9 de diciembre de 2026, [CEMS Azure Deploy #1](https://github.com/angelx3800/CampusEventstr/actions/runs/48306674956) terminó con éxito en `main` para el commit `8976069`. Pasaron las pruebas, el despliegue y la comprobación de `/Events`. | VERIFICADO PARA EL ALCANCE DE LA LECCIÓN | Se documentaron el despliegue en Azure y los flujos demostrados de UC-001 a UC-008. |
 
 Consulta [traceability.md](docs/traceability.md) para ver los registros fechados de las lecciones 01 a 08.
 
@@ -28,9 +28,9 @@ Consulta [traceability.md](docs/traceability.md) para ver los registros fechados
 | UC-002 | El participante creó una cuenta, cerró sesión, volvió a entrar y recibió Access denied en `/AdminUsers`. |
 | UC-003 | Al inscribirse en la feria quedaron 4 de 5 plazas disponibles. |
 | UC-004 | La inscripción se conservó tras reiniciar App Service. Al cancelarla quedaron 5 plazas. |
-| UC-005 | El organizador creó y publicó la feria. Las pruebas de edición y eliminación están en el historial de las lecciones 05 y 06. |
+| UC-005 | En Azure, el organizador creó y publicó la feria. En un evento separado, editó la ubicación de un borrador y después lo eliminó. |
 | UC-006 | El organizador vio los inscritos de su evento y recibió Event Not Found en un evento ajeno. La cuenta con ambos roles pudo consultar la feria ajena. |
-| UC-007 | El administrador otorgó acceso de organizador y creó una categoría de prueba. La evidencia adicional está en el historial de la lección 08. |
+| UC-007 | En Azure, el administrador otorgó y retiró el acceso de organizador a una cuenta de prueba. También creó, renombró y eliminó una categoría temporal. |
 | UC-008 | El administrador canceló el segundo evento y se conservó su organizador. En Azure, la segunda página del panel administrativo mostró los eventos 11 y 12 de 12 con tamaño de página 10. |
 
 ## Contexto de la evidencia
@@ -99,3 +99,7 @@ El 9 de diciembre de 2026, [CEMS Azure Deploy #1](https://github.com/angelx3800/
 - El 10 de diciembre de 2026, la secuencia de registros de aplicación se conectó en Azure y solo mostró el mensaje de bienvenida después de recargar `/Events`. Una solicitud independiente al catálogo devolvió HTTP 200. En esa ventana no se capturaron entradas de arranque ni de la solicitud.
 - Kudu confirmó que existían archivos `key-*.xml` en `%HOME%\ASP.NET\DataProtection-Keys`. La comprobación se limitó a la presencia de archivos y no mostró su contenido. La prueba de sesión ya había confirmado que el panel administrativo siguió accesible tras reiniciar.
 - En `eventlog.xml`, Kudu mostró las entradas 1033 y 1032 de `IIS AspNetCore Module V2`, ambas de nivel 4 (informativo), a las 16:29:50 y 16:30:04 UTC del 10 de diciembre de 2026, respectivamente. Las diez entradas revisadas fueron informativas. La revisión se limitó a la fecha, el proveedor, el identificador y el nivel de cada entrada.
+
+### Cierre de las pruebas funcionales en Azure
+
+El 10 de diciembre de 2026, el operador confirmó la edición y eliminación de un borrador, el otorgamiento y retiro del rol de organizador, y la creación, edición y eliminación de una categoría temporal. Estos resultados completan la evidencia funcional registrada para los ocho casos de uso en el entorno desplegado.
