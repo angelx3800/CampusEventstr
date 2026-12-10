@@ -16,7 +16,7 @@ Anota los procedimientos pendientes en la columna de verificación y evidencia. 
 | Requisito o referencia | Implementación o artefacto | Verificación y evidencia | Estado | Notas |
 | --- | --- | --- | --- | --- |
 | AC-010 | `tests/CampusEvents.Tests/` | El 6 de diciembre de 2026, `dotnet test .\CampusEvents.slnx` reportó 84 pruebas aprobadas en Windows con .NET 10 y SQL Server Express LocalDB. | VERIFICADO PARA EL ALCANCE DE LA LECCIÓN | Suite local de regresión de la lección 09. |
-| AC-012 | Azure App Service y GitHub Actions | El 9 de diciembre de 2026, [CEMS Azure Deploy #1](https://github.com/angelx3800/CampusEventstr/actions/runs/48306674956) terminó con éxito en `main` para el commit `8976069`. Pasaron las pruebas, el despliegue y la comprobación de `/Events`. | PARCIAL | Despliegue y comprobación del catálogo confirmados. La paginación con varias páginas y la revisión de registros y de Data Protection en Azure siguen pendientes. |
+| AC-012 | Azure App Service y GitHub Actions | El 9 de diciembre de 2026, [CEMS Azure Deploy #1](https://github.com/angelx3800/CampusEventstr/actions/runs/48306674956) terminó con éxito en `main` para el commit `8976069`. Pasaron las pruebas, el despliegue y la comprobación de `/Events`. | PARCIAL | Despliegue y comprobación del catálogo confirmados. Paginación pública con varias páginas confirmada. Siguen pendientes la paginación administrativa y la revisión de registros y de Data Protection en Azure. |
 
 Consulta [traceability.md](docs/traceability.md) para ver los registros fechados de las lecciones 01 a 08.
 
@@ -24,7 +24,7 @@ Consulta [traceability.md](docs/traceability.md) para ver los registros fechados
 
 | Caso | Resultado observado o pendiente |
 | --- | --- |
-| UC-001 | El catálogo de Azure mostró la feria publicada y abrió su ficha. Queda por verificar la navegación con varias páginas. |
+| UC-001 | El catálogo de Azure mostró la feria publicada y abrió su ficha. En Azure, el catálogo mostró 10 eventos en la primera página y 1 en la segunda. Los tamaños 25 y 50 mostraron los 11 en una sola página. |
 | UC-002 | El participante creó una cuenta, cerró sesión, volvió a entrar y recibió Access denied en `/AdminUsers`. |
 | UC-003 | Al inscribirse en la feria quedaron 4 de 5 plazas disponibles. |
 | UC-004 | La inscripción se conservó tras reiniciar App Service. Al cancelarla quedaron 5 plazas. |
@@ -91,6 +91,7 @@ El 9 de diciembre de 2026, [CEMS Azure Deploy #1](https://github.com/angelx3800/
 ### Verificación posterior al PR #5
 
 - [CEMS Azure Deploy](https://github.com/angelx3800/CampusEventstr/actions/runs/48316638239) aprobó las pruebas de SQL Server y HTTP, verificó la huella del ZIP y publicó el commit `d464456` en Azure. El paso de comprobación del catálogo terminó correctamente.
-- El catálogo público respondió por HTTPS y mostró la feria publicada con el indicador `Page 1 of 1`. Para comprobar la navegación entre páginas, se necesitan suficientes eventos ficticios publicados y futuros para superar el tamaño de página seleccionado. Queda pendiente registrar el resultado del catálogo y del panel administrativo.
+- El catálogo público respondió por HTTPS y mostró la feria publicada con el indicador `Page 1 of 1`. Para comprobar la navegación entre páginas, se necesitan suficientes eventos ficticios publicados y futuros para superar el tamaño de página seleccionado. Queda pendiente registrar la paginación del panel administrativo.
 - Queda pendiente revisar los registros del host y documentar el comportamiento de la sesión y de las claves de Data Protection tras el reinicio. La inscripción conservada ya está documentada. El ensayo de restauración aislada se registra por separado en el [procedimiento de recuperación](docs/Recovery-and-Incident-Response.md).
-- El 10 de diciembre de 2026, en Azure, la búsqueda de `Feria` mostró la feria y una búsqueda sin coincidencias la excluyó. Con tamaños de 10, 25 y 50, solicitar la página 2 devolvió `Page 1 of 1`. La ficha del evento abrió correctamente y el panel administrativo redirigió al inicio de sesión cuando se abrió sin sesión. Sigue pendiente recorrer varias páginas con suficientes registros.
+- El 10 de diciembre de 2026, en Azure, la búsqueda de `Feria` mostró la feria y una búsqueda sin coincidencias la excluyó. Con tamaños de 10, 25 y 50, solicitar la página 2 devolvió `Page 1 of 1`. La ficha del evento abrió correctamente y el panel administrativo redirigió al inicio de sesión cuando se abrió sin sesión. Más tarde, se comprobó la navegación con 11 eventos publicados.
+- Con 11 eventos publicados, el catálogo devolvió HTTP 200 en ambas páginas. Con tamaño 10, la primera mostró 10 eventos y la segunda mostró 1, sin repetir eventos. Con tamaños 25 y 50, los 11 aparecieron en una sola página.
