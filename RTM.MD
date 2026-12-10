@@ -16,7 +16,7 @@ Anota los procedimientos pendientes en la columna de verificación y evidencia. 
 | Requisito o referencia | Implementación o artefacto | Verificación y evidencia | Estado | Notas |
 | --- | --- | --- | --- | --- |
 | AC-010 | `tests/CampusEvents.Tests/` | El 6 de diciembre de 2026, `dotnet test .\CampusEvents.slnx` reportó 84 pruebas aprobadas en Windows con .NET 10 y SQL Server Express LocalDB. | VERIFICADO PARA EL ALCANCE DE LA LECCIÓN | Suite local de regresión de la lección 09. |
-| AC-012 | Azure App Service y GitHub Actions | El 9 de diciembre de 2026, [CEMS Azure Deploy #1](https://github.com/angelx3800/CampusEventstr/actions/runs/48306674956) terminó con éxito en `main` para el commit `8976069`. Pasaron las pruebas, el despliegue y la comprobación de `/Events`. | PARCIAL | El despliegue quedó verificado. Aún quedan comprobaciones de aceptación por documentar. |
+| AC-012 | Azure App Service y GitHub Actions | El 9 de diciembre de 2026, [CEMS Azure Deploy #1](https://github.com/angelx3800/CampusEventstr/actions/runs/48306674956) terminó con éxito en `main` para el commit `8976069`. Pasaron las pruebas, el despliegue y la comprobación de `/Events`. | VERIFICADO PARA EL ALCANCE DE LA LECCIÓN | Se documentaron el despliegue en Azure y los flujos demostrados de UC-001 a UC-008. |
 
 Consulta [traceability.md](docs/traceability.md) para ver los registros fechados de las lecciones 01 a 08.
 
@@ -24,14 +24,14 @@ Consulta [traceability.md](docs/traceability.md) para ver los registros fechados
 
 | Caso | Resultado observado o pendiente |
 | --- | --- |
-| UC-001 | El catálogo de Azure mostró la feria publicada y abrió su ficha. Queda por verificar la navegación con varias páginas. |
+| UC-001 | El catálogo de Azure mostró la feria publicada y abrió su ficha. En Azure, el catálogo mostró 10 eventos en la primera página y 1 en la segunda. Los tamaños 25 y 50 mostraron los 11 en una sola página. |
 | UC-002 | El participante creó una cuenta, cerró sesión, volvió a entrar y recibió Access denied en `/AdminUsers`. |
 | UC-003 | Al inscribirse en la feria quedaron 4 de 5 plazas disponibles. |
 | UC-004 | La inscripción se conservó tras reiniciar App Service. Al cancelarla quedaron 5 plazas. |
-| UC-005 | El organizador creó y publicó la feria. Las pruebas de edición y eliminación están en el historial de las lecciones 05 y 06. |
+| UC-005 | En Azure, el organizador creó y publicó la feria. En un evento separado, editó la ubicación de un borrador y después lo eliminó. |
 | UC-006 | El organizador vio los inscritos de su evento y recibió Event Not Found en un evento ajeno. La cuenta con ambos roles pudo consultar la feria ajena. |
-| UC-007 | El administrador otorgó acceso de organizador y creó una categoría de prueba. La evidencia adicional está en el historial de la lección 08. |
-| UC-008 | El administrador canceló el segundo evento y se conservó su organizador. Queda por verificar la navegación con varias páginas en Azure. |
+| UC-007 | En Azure, el administrador otorgó y retiró el acceso de organizador a una cuenta de prueba. También creó, renombró y eliminó una categoría temporal. |
+| UC-008 | El administrador canceló el segundo evento y se conservó su organizador. En Azure, la segunda página del panel administrativo mostró los eventos 11 y 12 de 12 con tamaño de página 10. |
 
 ## Contexto de la evidencia
 
@@ -87,3 +87,19 @@ El 8 de diciembre de 2026 desplegué CampusEvents manualmente en Azure App Servi
 El participante recibió el mensaje `Access denied` al abrir `/AdminUsers`. El organizador pudo consultar la lista de inscritos de su propio evento y recibió `Event Not Found` al intentar consultar la de un evento ajeno. El administrador pudo ver los eventos en el panel de supervisión. La cuenta con los roles de organizador y administrador pudo consultar la lista de inscritos de la feria. Probé la cancelación administrativa con un segundo evento, que quedó en estado `Cancelled` y conservó su organizador original.
 
 El 9 de diciembre de 2026, [CEMS Azure Deploy #1](https://github.com/angelx3800/CampusEventstr/actions/runs/48306674956) terminó con éxito en `main` para el commit `8976069`. La ejecución pasó las pruebas, desplegó la aplicación en Azure y comprobó que `/Events` respondiera correctamente.
+
+### Verificación posterior al PR #5
+
+- [CEMS Azure Deploy](https://github.com/angelx3800/CampusEventstr/actions/runs/48316638239) aprobó las pruebas de SQL Server y HTTP, verificó la huella del ZIP y publicó el commit `d464456` en Azure. El paso de comprobación del catálogo terminó correctamente.
+- El catálogo público respondió por HTTPS y mostró la feria publicada con el indicador `Page 1 of 1`. Para comprobar la navegación entre páginas, se necesitan suficientes eventos ficticios publicados y futuros para superar el tamaño de página seleccionado. La paginación administrativa también se verificó con una captura de la segunda página.
+- Tras reiniciar App Service y recargar Admin Events en la misma pestaña, el administrador siguió conectado. Kudu confirmó la presencia de archivos de claves en la ruta predeterminada después del reinicio. Se revisó el registro del host con los metadatos de las entradas de IIS. La inscripción conservada ya está documentada. El ensayo de restauración aislada se registra por separado en el [procedimiento de recuperación](docs/Recovery-and-Incident-Response.md).
+- El 10 de diciembre de 2026, en Azure, la búsqueda de `Feria` mostró la feria y una búsqueda sin coincidencias la excluyó. Con tamaños de 10, 25 y 50, solicitar la página 2 devolvió `Page 1 of 1`. La ficha del evento abrió correctamente y el panel administrativo redirigió al inicio de sesión cuando se abrió sin sesión. Más tarde, se comprobó la navegación con 11 eventos publicados.
+- Con 11 eventos publicados, el catálogo devolvió HTTP 200 en ambas páginas. Con tamaño 10, la primera mostró 10 eventos y la segunda mostró 1, sin repetir eventos. Con tamaños 25 y 50, los 11 aparecieron en una sola página.
+- En `/Admin/Events?page=2&pageSize=10`, la captura del 10 de diciembre de 2026 mostró `Page 2 of 2` y `Showing 11–12 of 12 Events`.
+- El 10 de diciembre de 2026, la secuencia de registros de aplicación se conectó en Azure y solo mostró el mensaje de bienvenida después de recargar `/Events`. Una solicitud independiente al catálogo devolvió HTTP 200. En esa ventana no se capturaron entradas de arranque ni de la solicitud.
+- Kudu confirmó que existían archivos `key-*.xml` en `%HOME%\ASP.NET\DataProtection-Keys`. La comprobación se limitó a la presencia de archivos y no mostró su contenido. La prueba de sesión ya había confirmado que el panel administrativo siguió accesible tras reiniciar.
+- En `eventlog.xml`, Kudu mostró las entradas 1033 y 1032 de `IIS AspNetCore Module V2`, ambas de nivel 4 (informativo), a las 16:29:50 y 16:30:04 UTC del 10 de diciembre de 2026, respectivamente. Las diez entradas revisadas fueron informativas. La revisión se limitó a la fecha, el proveedor, el identificador y el nivel de cada entrada.
+
+### Cierre de las pruebas funcionales en Azure
+
+El 10 de diciembre de 2026, el operador confirmó la edición y eliminación de un borrador, el otorgamiento y retiro del rol de organizador, y la creación, edición y eliminación de una categoría temporal. Estos resultados completan la evidencia funcional registrada para los ocho casos de uso en el entorno desplegado.
